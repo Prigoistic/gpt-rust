@@ -1,0 +1,71 @@
+{
+  "entropy": [
+    {
+      "kind": "parity",
+      "start": 31,
+      "steps": 7,
+      "alternate_suffix": true,
+      "max_abs_entropy_error": 5.0067901611328125e-06
+    },
+    {
+      "kind": "parity",
+      "start": 510,
+      "steps": 7,
+      "alternate_suffix": true,
+      "max_abs_entropy_error": 1.5497207641601562e-05
+    },
+    {
+      "kind": "parity",
+      "start": 8190,
+      "steps": 7,
+      "alternate_suffix": true,
+      "max_abs_entropy_error": 1.430511474609375e-06
+    }
+  ],
+  "requests": {
+    "prose": {
+      "prompt_bytes": 74,
+      "reference_seconds": 1.4023594139143825,
+      "incremental_seconds": 1.3399331411346793,
+      "paired_speedup": 1.0463297946332877,
+      "fallback_rows": 0
+    },
+    "code": {
+      "prompt_bytes": 74,
+      "reference_seconds": 1.399355166591704,
+      "incremental_seconds": 1.3403919450938702,
+      "paired_speedup": 1.0449702948398192,
+      "fallback_rows": 0
+    },
+    "long": {
+      "prompt_bytes": 976,
+      "reference_seconds": 3.465722124092281,
+      "incremental_seconds": 1.6823194790631533,
+      "paired_speedup": 2.0620875208674456,
+      "fallback_rows": 0
+    }
+  },
+  "global_inputs": {
+    "append": {
+      "transitions": 48,
+      "closed_rows": 1191,
+      "changed_rows": 18,
+      "affected_transitions": 1,
+      "max_delta": 0.0001220703125,
+      "equal_markers": true
+    },
+    "replace_draft": {
+      "transitions": 6,
+      "closed_rows": 149,
+      "changed_rows": 33,
+      "affected_transitions": 2,
+      "max_delta": 0.0001220703125,
+      "equal_markers": true
+    }
+  },
+  "reused_closed_inputs": {
+    "interventions": 3,
+    "greedy_flips": 0,
+    "max_logit_delta": 0.015625
+  }
+}
