@@ -1,0 +1,19 @@
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+7.0.0-1014-azure
+Python 3.12.3
+name, compute_cap, memory.total [MiB], driver_version
+Tesla T4, 7.5, 16384 MiB, 595.91.07
+uv 0.13.10 (x86_64-unknown-linux-gnu)
+9774ed4fcc78313f9f218295f3d7e4decdadf2ae

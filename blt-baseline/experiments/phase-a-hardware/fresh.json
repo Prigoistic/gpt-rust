@@ -1,0 +1,14 @@
+{
+  "prose-platform": "A station clock stopped at six. Half an hour later, a passenger stepped onto the platform and noticed",
+  "prose-jar": "The label on the jar had faded, but the cook still remembered what she had written. She reached for",
+  "prose-tide": "Mara recorded the height of the tide at noon, then packed the ruler and notebook. By sunset the tide",
+  "prose-edit": "An editor read the opening paragraph aloud. The first sentence was clear. The second sentence",
+  "code-stack": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\n    def pop(self):\n",
+  "code-map": "def invert(mapping):\n    result = {}\n    for key, value in mapping.items():\n        if value not in result:\n",
+  "code-css": ".panel {\n  display: flex;\n  align-items: center;\n  padding: 12px;\n}\n.panel-title {\n  display:",
+  "code-js": "export function clamp(value, low, high) {\n  if (value < low) return low;\n  if (value > high) return",
+  "hindi-school": "आज स्कूल में बच्चों ने अपनी पहली कहानी लिखी। जब अध्यापिका ने कहानी पढ़ी तो",
+  "hindi-bus": "बस अड्डे पर पहुँचते ही मुझे पता चला कि आखिरी बस निकल गई थी। मैंने पास खड़े आदमी से",
+  "hindi-garden": "बगीचे में आम के दो पेड़ थे। पहले पेड़ पर फूल आ गए थे, लेकिन दूसरे पेड़ पर",
+  "hindi-market": "सुबह बाजार खुलने से पहले दुकानदार ने दरवाजा खोला और बाहर रखी कुर्सी पर"
+}

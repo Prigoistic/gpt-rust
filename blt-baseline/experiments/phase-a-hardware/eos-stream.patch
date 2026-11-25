@@ -1,0 +1,46 @@
+--- visible_first.py
++++ visible_first.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ @torch.inference_mode()
+-def run(native, prompt, width, steps):
++def run(native, prompt, width, steps, *, eos_id=None):
+     from bytelatent.model.blt import decoder_patch_ids_from_lengths
+     torch.cuda.synchronize()
+     torch.cuda.reset_peak_memory_stats()
+@@ -78,17 +78,23 @@
+     visible = None
+     four = None
+     sixteen = None
++    milestones = {}
+     def commit(symbols):
+-        nonlocal visible, four, sixteen
++        nonlocal end, visible, four, sixteen, first, pos
++        if eos_id is not None and eos_id in symbols:
++            symbols = symbols[:symbols.index(eos_id)+1]
++            end = pos + len(symbols)
+         raw.extend(t-4 for t in symbols if t >= 4)
+         now = time.perf_counter() - start
++        for budget in (32, 128):
++            if len(raw) >= budget and budget not in milestones:
++                milestones[budget] = now
+         if visible is None and raw.decode("utf8", errors="ignore").strip():
+             visible = now
+         if four is None and len(raw) >= 4:
+             four = now
+         if sixteen is None and len(raw) >= 16:
+             sixteen = now
+-        nonlocal first, pos
+         if first is None and any(t >= 4 for t in symbols):
+             first = time.perf_counter() - start
+         buf[0, pos:pos+len(symbols)] = torch.tensor(symbols, device=native.device)
+@@ -128,7 +134,7 @@
+         commit(committed)
+         rounds.append(dict(proposed=count, accepted=accepted, verify_s=verify_s, bonus=bonus))
+     torch.cuda.synchronize()
+-    return dict(ids=output, seconds=time.perf_counter()-start, first_byte_s=first,
++    return dict(ids=output, milestones=milestones, seconds=time.perf_counter()-start, first_byte_s=first,
+                 first_visible_s=visible, four_s=four, sixteen_s=sixteen, raw_bytes=sum(x >= 4 for x in output), rounds=rounds,
+                 peak_bytes=torch.cuda.max_memory_allocated())
+ 
