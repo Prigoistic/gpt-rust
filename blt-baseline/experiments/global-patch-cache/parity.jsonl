@@ -1,0 +1,82 @@
+{"event": "interleaved", "steps_per_request": 5}
+{"prompt": "prose", "event": "append", "length": 75, "reused": 0, "patches": 22, "patches_equal": true, "error": 0.0, "margin": 6.15625, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "append", "length": 76, "reused": 21, "patches": 23, "patches_equal": true, "error": 0.0078125, "margin": 0.12109375, "ref": 101, "actual": 101}
+{"prompt": "prose", "event": "append", "length": 77, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.0078125, "margin": 2.42578125, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "append", "length": 78, "reused": 22, "patches": 24, "patches_equal": true, "error": 0.015625, "margin": 0.41015625, "ref": 113, "actual": 113}
+{"prompt": "prose", "event": "tentative", "length": 82, "reused": 23, "patches": 27, "patches_equal": true, "error": 0.0078125, "margin": 1.244140625, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "replace", "length": 79, "reused": 23, "patches": 24, "patches_equal": true, "error": 0.0078125, "margin": 3.046875, "ref": 101, "actual": 101}
+{"prompt": "prose", "event": "rollback_and_replay", "length": 79, "reused": 23, "patches": 24, "patches_equal": true, "error": 0.0078125, "margin": 3.046875, "ref": 101, "actual": 101}
+{"prompt": "prose", "event": "append", "length": 79, "reused": 24, "patches": 24, "patches_equal": true, "error": 0.0078125, "margin": 3.046875, "ref": 101, "actual": 101}
+{"prompt": "prose", "event": "append", "length": 80, "reused": 23, "patches": 24, "patches_equal": true, "error": 0.0078125, "margin": 6.01953125, "ref": 114, "actual": 114}
+{"prompt": "prose", "event": "append", "length": 81, "reused": 23, "patches": 24, "patches_equal": true, "error": 0.01953125, "margin": 4.3515625, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "append", "length": 82, "reused": 23, "patches": 25, "patches_equal": true, "error": 0.0078125, "margin": 0.1171875, "ref": 119, "actual": 119}
+{"prompt": "prose", "event": "append", "length": 83, "reused": 24, "patches": 26, "patches_equal": true, "error": 0.0078125, "margin": 0.76171875, "ref": 120, "actual": 120}
+{"prompt": "prose", "event": "append", "length": 84, "reused": 25, "patches": 26, "patches_equal": true, "error": 0.0078125, "margin": 1.265625, "ref": 115, "actual": 115}
+{"prompt": "prose", "event": "append", "length": 85, "reused": 25, "patches": 26, "patches_equal": true, "error": 0.0078125, "margin": 5.1640625, "ref": 115, "actual": 115}
+{"prompt": "prose", "event": "append", "length": 86, "reused": 25, "patches": 26, "patches_equal": true, "error": 0.0078125, "margin": 5.484375, "ref": 104, "actual": 104}
+{"prompt": "prose", "event": "append", "length": 87, "reused": 25, "patches": 26, "patches_equal": true, "error": 0.0078125, "margin": 2.4140625, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "tentative", "length": 91, "reused": 25, "patches": 29, "patches_equal": true, "error": 0.0078125, "margin": 1.07421875, "ref": 36, "actual": 36}
+{"prompt": "prose", "event": "replace", "length": 88, "reused": 25, "patches": 27, "patches_equal": true, "error": 0.0078125, "margin": 1.32421875, "ref": 123, "actual": 123}
+{"prompt": "prose", "event": "rollback_and_replay", "length": 88, "reused": 25, "patches": 27, "patches_equal": true, "error": 0.0078125, "margin": 1.32421875, "ref": 123, "actual": 123}
+{"prompt": "prose", "event": "append", "length": 88, "reused": 27, "patches": 27, "patches_equal": true, "error": 0.0078125, "margin": 1.32421875, "ref": 123, "actual": 123}
+{"prompt": "prose", "event": "append", "length": 89, "reused": 26, "patches": 27, "patches_equal": true, "error": 0.0078125, "margin": 0.7421875, "ref": 101, "actual": 101}
+{"prompt": "prose", "event": "append", "length": 90, "reused": 26, "patches": 27, "patches_equal": true, "error": 0.015625, "margin": 1.84375, "ref": 109, "actual": 109}
+{"prompt": "prose", "event": "append", "length": 91, "reused": 26, "patches": 27, "patches_equal": true, "error": 0.01171875, "margin": 7.5703125, "ref": 120, "actual": 120}
+{"prompt": "prose", "event": "document_reset", "length": 94, "reused": 0, "patches": 28, "patches_equal": true, "error": 0.0, "margin": 5.15625, "ref": 88, "actual": 88}
+{"prompt": "prose", "event": "generate", "width": 1, "exact": true, "output": [36, 101, 36, 113, 101, 114, 36, 119, 120, 115, 115, 104, 36, 123, 101, 109, 120, 109, 114, 107, 36, 106, 115, 118, 36, 120, 108, 105, 36, 120, 118, 101]}
+{"prompt": "prose", "event": "generate", "width": 4, "exact": true, "output": [36, 101, 36, 113, 101, 114, 36, 119, 120, 115, 115, 104, 36, 123, 101, 109, 120, 109, 114, 107, 36, 106, 115, 118, 36, 120, 108, 105, 36, 120, 118, 101]}
+{"prompt": "prose", "event": "generate", "width": 8, "exact": true, "output": [36, 101, 36, 113, 101, 114, 36, 119, 120, 115, 115, 104, 36, 123, 101, 109, 120, 109, 114, 107, 36, 106, 115, 118, 36, 120, 108, 105, 36, 120, 118, 101]}
+{"prompt": "code", "event": "append", "length": 75, "reused": 0, "patches": 20, "patches_equal": true, "error": 0.0, "margin": 3.734375, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "append", "length": 76, "reused": 19, "patches": 21, "patches_equal": true, "error": 0.01171875, "margin": 3.69140625, "ref": 114, "actual": 114}
+{"prompt": "code", "event": "append", "length": 77, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.009765625, "margin": 4.2734375, "ref": 121, "actual": 121}
+{"prompt": "code", "event": "append", "length": 78, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 11.93359375, "ref": 113, "actual": 113}
+{"prompt": "code", "event": "tentative", "length": 82, "reused": 20, "patches": 25, "patches_equal": true, "error": 0.0078125, "margin": 0.6279296875, "ref": 92, "actual": 92}
+{"prompt": "code", "event": "replace", "length": 79, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 7.91796875, "ref": 102, "actual": 102}
+{"prompt": "code", "event": "rollback_and_replay", "length": 79, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 7.91796875, "ref": 102, "actual": 102}
+{"prompt": "code", "event": "append", "length": 79, "reused": 21, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 7.91796875, "ref": 102, "actual": 102}
+{"prompt": "code", "event": "append", "length": 80, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 12.845703125, "ref": 105, "actual": 105}
+{"prompt": "code", "event": "append", "length": 81, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.0078125, "margin": 12.91015625, "ref": 118, "actual": 118}
+{"prompt": "code", "event": "append", "length": 82, "reused": 20, "patches": 21, "patches_equal": true, "error": 0.009765625, "margin": 2.5390625, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "append", "length": 83, "reused": 20, "patches": 22, "patches_equal": true, "error": 0.0078125, "margin": 5.3984375, "ref": 41, "actual": 41}
+{"prompt": "code", "event": "append", "length": 84, "reused": 21, "patches": 22, "patches_equal": true, "error": 0.00927734375, "margin": 4.1328125, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "append", "length": 85, "reused": 21, "patches": 23, "patches_equal": true, "error": 0.015625, "margin": 7.9140625, "ref": 54, "actual": 54}
+{"prompt": "code", "event": "append", "length": 86, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.015625, "margin": 5.43359375, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "append", "length": 87, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.0079345703125, "margin": 4.953125, "ref": 65, "actual": 65}
+{"prompt": "code", "event": "tentative", "length": 91, "reused": 22, "patches": 27, "patches_equal": true, "error": 0.0107421875, "margin": 0.583984375, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "replace", "length": 88, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.009765625, "margin": 8.234375, "ref": 65, "actual": 65}
+{"prompt": "code", "event": "rollback_and_replay", "length": 88, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.009765625, "margin": 8.234375, "ref": 65, "actual": 65}
+{"prompt": "code", "event": "append", "length": 88, "reused": 23, "patches": 23, "patches_equal": true, "error": 0.009765625, "margin": 8.234375, "ref": 65, "actual": 65}
+{"prompt": "code", "event": "append", "length": 89, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.0078125, "margin": 4.5078125, "ref": 36, "actual": 36}
+{"prompt": "code", "event": "append", "length": 90, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.009765625, "margin": 5.83203125, "ref": 52, "actual": 52}
+{"prompt": "code", "event": "append", "length": 91, "reused": 22, "patches": 23, "patches_equal": true, "error": 0.009765625, "margin": 4.4296875, "ref": 62, "actual": 62}
+{"prompt": "code", "event": "document_reset", "length": 94, "reused": 0, "patches": 24, "patches_equal": true, "error": 0.0, "margin": 6.1171875, "ref": 88, "actual": 88}
+{"prompt": "code", "event": "generate", "width": 1, "exact": true, "output": [36, 114, 121, 113, 102, 105, 118, 36, 41, 36, 54, 36, 65, 65, 36, 52, 62, 14, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 120, 115]}
+{"prompt": "code", "event": "generate", "width": 4, "exact": true, "output": [36, 114, 121, 113, 102, 105, 118, 36, 41, 36, 54, 36, 65, 65, 36, 52, 62, 14, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 120, 115]}
+{"prompt": "code", "event": "generate", "width": 8, "exact": true, "output": [36, 114, 121, 113, 102, 105, 118, 36, 41, 36, 54, 36, 65, 65, 36, 52, 62, 14, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 120, 115]}
+{"prompt": "hindi", "event": "append", "length": 82, "reused": 0, "patches": 29, "patches_equal": true, "error": 0.0, "margin": 4.41796875, "ref": 36, "actual": 36}
+{"prompt": "hindi", "event": "append", "length": 83, "reused": 28, "patches": 29, "patches_equal": true, "error": 0.0, "margin": 6.083984375, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 84, "reused": 28, "patches": 29, "patches_equal": true, "error": 0.0, "margin": 5.46875, "ref": 168, "actual": 168}
+{"prompt": "hindi", "event": "append", "length": 85, "reused": 28, "patches": 30, "patches_equal": true, "error": 0.0078125, "margin": 1.7265625, "ref": 178, "actual": 178}
+{"prompt": "hindi", "event": "tentative", "length": 89, "reused": 3, "patches": 34, "patches_equal": true, "error": 0.0, "margin": 0.18359375, "ref": 36, "actual": 36}
+{"prompt": "hindi", "event": "replace", "length": 86, "reused": 3, "patches": 30, "patches_equal": true, "error": 0.0, "margin": 9.37109375, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "rollback_and_replay", "length": 86, "reused": 29, "patches": 30, "patches_equal": true, "error": 0.01171875, "margin": 9.37109375, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 86, "reused": 30, "patches": 30, "patches_equal": true, "error": 0.01171875, "margin": 9.37109375, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 87, "reused": 29, "patches": 30, "patches_equal": true, "error": 0.015625, "margin": 3.265625, "ref": 169, "actual": 169}
+{"prompt": "hindi", "event": "append", "length": 88, "reused": 29, "patches": 31, "patches_equal": true, "error": 0.015625, "margin": 0.5625, "ref": 140, "actual": 140}
+{"prompt": "hindi", "event": "append", "length": 89, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.015625, "margin": 5.0546875, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 90, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.01171875, "margin": 10.203125, "ref": 168, "actual": 168}
+{"prompt": "hindi", "event": "append", "length": 91, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.015625, "margin": 4.8671875, "ref": 134, "actual": 134}
+{"prompt": "hindi", "event": "append", "length": 92, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.0126953125, "margin": 0.46875, "ref": 36, "actual": 36}
+{"prompt": "hindi", "event": "append", "length": 93, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.0078125, "margin": 6.07421875, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 94, "reused": 30, "patches": 31, "patches_equal": true, "error": 0.015625, "margin": 5.9921875, "ref": 168, "actual": 168}
+{"prompt": "hindi", "event": "tentative", "length": 98, "reused": 3, "patches": 35, "patches_equal": true, "error": 0.0, "margin": 2.041015625, "ref": 36, "actual": 36}
+{"prompt": "hindi", "event": "replace", "length": 95, "reused": 3, "patches": 32, "patches_equal": true, "error": 0.0, "margin": 0.015625, "ref": 153, "actual": 153}
+{"prompt": "hindi", "event": "rollback_and_replay", "length": 95, "reused": 30, "patches": 32, "patches_equal": true, "error": 0.01171875, "margin": 0.015625, "ref": 153, "actual": 153}
+{"prompt": "hindi", "event": "append", "length": 95, "reused": 32, "patches": 32, "patches_equal": true, "error": 0.01171875, "margin": 0.015625, "ref": 153, "actual": 153}
+{"prompt": "hindi", "event": "append", "length": 96, "reused": 31, "patches": 32, "patches_equal": true, "error": 0.01171875, "margin": 8.82421875, "ref": 228, "actual": 228}
+{"prompt": "hindi", "event": "append", "length": 97, "reused": 31, "patches": 32, "patches_equal": true, "error": 0.015625, "margin": 0.5625, "ref": 168, "actual": 168}
+{"prompt": "hindi", "event": "append", "length": 98, "reused": 3, "patches": 33, "patches_equal": true, "error": 0.0, "margin": 0.84375, "ref": 189, "actual": 189}
+{"prompt": "hindi", "event": "document_reset", "length": 101, "reused": 0, "patches": 34, "patches_equal": true, "error": 0.0, "margin": 2.9296875, "ref": 88, "actual": 88}
+{"prompt": "hindi", "event": "generate", "width": 1, "exact": true, "output": [36, 228, 168, 178, 228, 169, 140, 228, 168, 134, 36, 228, 168, 153, 228, 168, 189, 228, 168, 194, 228, 168, 133, 36, 228, 168, 160, 228, 168, 194, 228, 168]}
+{"prompt": "hindi", "event": "generate", "width": 4, "exact": true, "output": [36, 228, 168, 178, 228, 169, 140, 228, 168, 134, 36, 228, 168, 153, 228, 168, 189, 228, 168, 194, 228, 168, 133, 36, 228, 168, 160, 228, 168, 194, 228, 168]}
+{"prompt": "hindi", "event": "generate", "width": 8, "exact": true, "output": [36, 228, 168, 178, 228, 169, 140, 228, 168, 134, 36, 228, 168, 153, 228, 168, 189, 228, 168, 194, 228, 168, 133, 36, 228, 168, 160, 228, 168, 194, 228, 168]}
