@@ -1,0 +1,33 @@
+{
+  "original": {
+    "documents": 11,
+    "checks": 81,
+    "passes": 80,
+    "failures": [
+      [
+        "hindi-long-01",
+        128,
+        1,
+        "reuse"
+      ]
+    ],
+    "all_cells_checked": false,
+    "reference_positions": 0,
+    "changed_by_prompt": {}
+  },
+  "repaired": {
+    "documents": 24,
+    "checks": 192,
+    "passes": 192,
+    "failures": [],
+    "all_cells_checked": true,
+    "reference_positions": 247,
+    "changed_by_prompt": {
+      "hindi-long-01": 4,
+      "python-short-03": 1,
+      "hindi-short-02": 3,
+      "prose-short-00": 4,
+      "python-long-03": 1
+    }
+  }
+}

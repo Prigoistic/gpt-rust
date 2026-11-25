@@ -1,0 +1,21 @@
+--- visible_first.py
++++ visible_first.py
+@@ -48 +48 @@
+-def run(native, prompt, width, steps, *, eos_id=None):
++def run(native, prompt, width, steps, *, eos_id=None, select_ids=None):
+@@ -62,0 +63,6 @@
++    def predictions(logits, first_position):
++        scores = logits[0, first_position:]
++        if select_ids is None:
++            return scores.argmax(-1).tolist()
++        return select_ids(scores, buf, first_position)
++
+@@ -106 +112 @@
+-    commit([logits[0, -1].argmax().item()])
++    commit(predictions(logits, pos-1))
+@@ -111 +117 @@
+-            commit([logits[0, -1].argmax().item()])
++            commit(predictions(logits, pos-1))
+@@ -126 +132 @@
+-        pred = logits[0, pos-1:].argmax(-1).tolist()
++        pred = predictions(logits, pos-1)
