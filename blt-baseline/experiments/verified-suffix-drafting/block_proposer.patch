@@ -1,0 +1,62 @@
+--- visible_first.py
++++ visible_first.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ @torch.inference_mode()
+-def run(native, prompt, width, steps):
++def run(native, prompt, width, steps, *, block_proposer=None):
+     from bytelatent.model.blt import decoder_patch_ids_from_lengths
+     torch.cuda.synchronize()
+     torch.cuda.reset_peak_memory_stats()
+@@ -55,6 +55,8 @@
+         raise ValueError("context limit")
+     buf = torch.empty((1, len(ids) + steps), device=native.device, dtype=torch.long)
+     buf[0, :len(ids)] = torch.tensor(ids, device=native.device)
++    if block_proposer is not None:
++        block_proposer.commit(ids)
+     pos = len(ids)
+     end = buf.shape[1]
+     rounds = []
+@@ -94,6 +96,8 @@
+         buf[0, pos:pos+len(symbols)] = torch.tensor(symbols, device=native.device)
+         pos += len(symbols)
+         output.extend(symbols)
++        if block_proposer is not None:
++            block_proposer.commit(symbols)
+ 
+     logits, lengths, frozen = target(pos, width > 1)
+     anchor = pos
+@@ -109,11 +113,18 @@
+         original_length = logits.shape[1]
+         known = decoder_patch_ids_from_lengths(lengths, 0, original_length)[:, :anchor]
+         count = min(width, end-pos)
+-        proposed = []
+-        for j in range(count):
+-            token = draft_logits(native.model, buf[:, :pos+j], lengths, frozen, known)
+-            proposed.append(token)
+-            buf[0, pos+j] = token
++        proposed = block_proposer.propose(count) if block_proposer is not None else None
++        copied = proposed is not None
++        if copied:
++            if len(proposed) != count:
++                raise ValueError("block proposer returned the wrong number of IDs")
++            buf[0, pos:pos+count] = torch.tensor(proposed, device=buf.device)
++        else:
++            proposed = []
++            for j in range(count):
++                token = draft_logits(native.model, buf[:, :pos+j], lengths, frozen, known)
++                proposed.append(token)
++                buf[0, pos+j] = token
+         torch.cuda.synchronize()
+         before = time.perf_counter()
+         logits, lengths, frozen = target(pos+count, True)
+@@ -127,6 +138,8 @@
+             committed.append(pred[accepted])
+         commit(committed)
+         rounds.append(dict(proposed=count, accepted=accepted, verify_s=verify_s, bonus=bonus))
++        if block_proposer is not None:
++            rounds[-1]["copied"] = copied
+     torch.cuda.synchronize()
+     return dict(ids=output, seconds=time.perf_counter()-start, first_byte_s=first,
+                 first_visible_s=visible, four_s=four, sixteen_s=sixteen, raw_bytes=sum(x >= 4 for x in output), rounds=rounds,
