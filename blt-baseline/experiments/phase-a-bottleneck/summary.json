@@ -1,0 +1,214 @@
+{
+  "trace": {
+    "short": {
+      "docs": 4,
+      "prefix_bytes": [
+        128,
+        135,
+        142,
+        149
+      ],
+      "proposal_calls": 620,
+      "processed_draft_positions": 126640,
+      "mean_draft_input": 204.25806451612902,
+      "times_s": {
+        "live": 16.675575270317495,
+        "replay_decoder": 10.542425964027643,
+        "replay_draft": 7.534461145289242
+      },
+      "decoder_bypass_saving": 0.36779236739177756,
+      "draft_bypass_saving": 0.5481738396935203,
+      "profile": {
+        "1": {
+          "wall_s": 25.383305273018777,
+          "stage_s": {
+            "target/cross_mask": 2.6162160651683806,
+            "target/decoder": 5.178941283226013,
+            "target/encoder_layer": 0.38953788834810255,
+            "target/entropy": 5.19750930595398,
+            "target/global": 8.407359294891357,
+            "target/hash": 0.8193316468000412,
+            "target/model": 18.36728593444824,
+            "target/reference": 1.6549019165039063
+          },
+          "calls": {
+            "target/cross_mask": 1034,
+            "target/decoder": 517,
+            "target/encoder_layer": 517,
+            "target/entropy": 512,
+            "target/global": 512,
+            "target/hash": 517,
+            "target/model": 512,
+            "target/reference": 5
+          }
+        },
+        "8": {
+          "wall_s": 16.835388236679137,
+          "stage_s": {
+            "draft/cross_mask": 1.532915807723999,
+            "draft/decoder": 6.167246560096741,
+            "draft/draft": 9.386651597976684,
+            "draft/encoder_layer": 0.45505401599407197,
+            "draft/hash": 0.9702849608659744,
+            "target/cross_mask": 0.4647431366443634,
+            "target/decoder": 0.9123722858428955,
+            "target/encoder_layer": 0.07052006405591965,
+            "target/entropy": 2.0346051568984986,
+            "target/global": 1.3898917160034179,
+            "target/hash": 0.1434093759059906,
+            "target/model": 3.0096087379455567,
+            "target/reference": 2.304551040649414
+          },
+          "calls": {
+            "draft/cross_mask": 620,
+            "draft/decoder": 620,
+            "draft/draft": 620,
+            "draft/encoder_layer": 620,
+            "draft/hash": 620,
+            "target/cross_mask": 182,
+            "target/decoder": 91,
+            "target/encoder_layer": 91,
+            "target/entropy": 83,
+            "target/global": 83,
+            "target/hash": 91,
+            "target/model": 83,
+            "target/reference": 8
+          }
+        }
+      }
+    },
+    "long": {
+      "docs": 4,
+      "prefix_bytes": [
+        576,
+        605,
+        634,
+        663
+      ],
+      "proposal_calls": 582,
+      "processed_draft_positions": 400030,
+      "mean_draft_input": 687.3367697594501,
+      "times_s": {
+        "live": 25.505697172135115,
+        "replay_decoder": 14.75811056420207,
+        "replay_draft": 12.298946478404105
+      },
+      "decoder_bypass_saving": 0.42137984056655176,
+      "draft_bypass_saving": 0.5177961066737411,
+      "profile": {
+        "1": {
+          "wall_s": 30.30790694616735,
+          "stage_s": {
+            "target/cross_mask": 2.7241011502742767,
+            "target/decoder": 8.266234570503235,
+            "target/encoder_layer": 0.5901617586612702,
+            "target/entropy": 4.899957525253296,
+            "target/global": 8.463135770797729,
+            "target/hash": 0.8249172475337982,
+            "target/model": 21.74803758621216,
+            "target/reference": 3.5367172927856445
+          },
+          "calls": {
+            "target/cross_mask": 1044,
+            "target/decoder": 522,
+            "target/encoder_layer": 522,
+            "target/entropy": 512,
+            "target/global": 512,
+            "target/hash": 522,
+            "target/model": 512,
+            "target/reference": 10
+          }
+        },
+        "8": {
+          "wall_s": 25.455461555160582,
+          "stage_s": {
+            "draft/cross_mask": 1.2602735351324081,
+            "draft/decoder": 10.131345906257629,
+            "draft/draft": 13.211069374084472,
+            "draft/encoder_layer": 0.6868727036118507,
+            "draft/hash": 0.9107783683538437,
+            "target/cross_mask": 0.491413375377655,
+            "target/decoder": 1.808189744949341,
+            "target/encoder_layer": 0.13519676816463472,
+            "target/entropy": 3.8184890117645263,
+            "target/global": 1.4564193286895752,
+            "target/hash": 0.14847830379009247,
+            "target/model": 3.8568302764892577,
+            "target/reference": 4.476447845458984
+          },
+          "calls": {
+            "draft/cross_mask": 582,
+            "draft/decoder": 582,
+            "draft/draft": 582,
+            "draft/encoder_layer": 582,
+            "draft/hash": 582,
+            "target/cross_mask": 188,
+            "target/decoder": 94,
+            "target/encoder_layer": 94,
+            "target/entropy": 80,
+            "target/global": 80,
+            "target/hash": 94,
+            "target/model": 80,
+            "target/reference": 14
+          }
+        }
+      }
+    }
+  },
+  "window": {
+    "short": {
+      "full": {
+        "paired_time_s": 16.749430154450238,
+        "doc_time_s": {
+          "prose-short-00": 6.43581975903362,
+          "prose-short-01": 3.458837446756661,
+          "prose-short-02": 3.699975444935262,
+          "prose-short-03": 3.1547975037246943
+        },
+        "rounds": 79,
+        "proposed": 620,
+        "accepted": 433
+      },
+      "window128": {
+        "paired_time_s": 15.087743966840208,
+        "doc_time_s": {
+          "prose-short-00": 5.434382686391473,
+          "prose-short-01": 3.3550936253741384,
+          "prose-short-02": 3.3061303682625294,
+          "prose-short-03": 2.992137286812067
+        },
+        "rounds": 75,
+        "proposed": 578,
+        "accepted": 437
+      },
+      "saving": 0.09920852066531516
+    },
+    "long": {
+      "full": {
+        "paired_time_s": 25.89492715522647,
+        "doc_time_s": {
+          "prose-long-00": 8.757175894454122,
+          "prose-long-01": 5.123645031824708,
+          "prose-long-02": 6.178892537020147,
+          "prose-long-03": 5.835213691927493
+        },
+        "rounds": 75,
+        "proposed": 582,
+        "accepted": 435
+      },
+      "window128": {
+        "paired_time_s": 21.41462457086891,
+        "doc_time_s": {
+          "prose-long-00": 7.637681839987636,
+          "prose-long-01": 4.748234944418073,
+          "prose-long-02": 4.573154976591468,
+          "prose-long-03": 4.455552809871733
+        },
+        "rounds": 82,
+        "proposed": 643,
+        "accepted": 428
+      },
+      "saving": 0.17301854365144576
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- visible_first.py
++++ draft_window.py
+@@ -39,3 +39,7 @@
+     ids = torch.cat([anchor_ids, anchor_ids[:, -1:].expand(-1, extra)], dim=1)
+-    mask = cross_attn_mask(ids, patch_lengths, length, cross_attn_k=model.cross_attn_k,
++    # Only the approximate drafter sees this suffix. Preserve global patch IDs.
++    tokens = tokens[:, -128:]
++    h = h[:, -128:]
++    ids = ids[:, -128:]
++    mask = cross_attn_mask(ids, patch_lengths, tokens.shape[1], cross_attn_k=model.cross_attn_k,
+                            window=model.cross_attn_window_decoder,
