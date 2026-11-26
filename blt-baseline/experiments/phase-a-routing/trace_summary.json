@@ -1,0 +1,26 @@
+{
+  "long": {
+    "documents": 4,
+    "rounds": 75,
+    "calls": 582,
+    "sliding_recompute_rows": 74496,
+    "fixed_start_recompute_rows": 76506,
+    "cached_rows": 10107,
+    "append_queries": 507,
+    "eligible_self_keys": 66906,
+    "omittable_at_128_keys": 2010,
+    "omittable_at_64_keys": 34458
+  },
+  "short": {
+    "documents": 4,
+    "rounds": 79,
+    "calls": 620,
+    "sliding_recompute_rows": 79360,
+    "fixed_start_recompute_rows": 81502,
+    "cached_rows": 10653,
+    "append_queries": 541,
+    "eligible_self_keys": 71390,
+    "omittable_at_128_keys": 2142,
+    "omittable_at_64_keys": 36766
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "checkpoint_config_sha256": "e05024b547dc6765c1cd69ccf1b8cfaca51667145f56bd7493a372c2538f178b",
+  "upstream_model_file_sha256": "1604981b9218e81f3b4f04d02d3d7d8431184d1af94d28baa41867a76c0ecf27",
+  "query_patch_ids": 17,
+  "cross_keys_per_query": [
+    2
+  ],
+  "self_attention_window": 512
+}

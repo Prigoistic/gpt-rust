@@ -1,0 +1,86 @@
+[
+  {
+    "scene": "flat",
+    "mode": "recent",
+    "budget": 32,
+    "mass": 0.23703703703703705,
+    "relative_error": 1.803943280809553
+  },
+  {
+    "scene": "flat",
+    "mode": "ideal",
+    "budget": 32,
+    "mass": 0.23703703703703705,
+    "relative_error": 1.7881480880983533
+  },
+  {
+    "scene": "flat",
+    "mode": "recent",
+    "budget": 64,
+    "mass": 0.474074074074074,
+    "relative_error": 1.0609591027348577
+  },
+  {
+    "scene": "flat",
+    "mode": "ideal",
+    "budget": 64,
+    "mass": 0.474074074074074,
+    "relative_error": 1.0708023358219263
+  },
+  {
+    "scene": "old_signal",
+    "mode": "recent",
+    "budget": 32,
+    "mass": 0.0003150363749014042,
+    "relative_error": 1.3050199970422407
+  },
+  {
+    "scene": "old_signal",
+    "mode": "ideal",
+    "budget": 32,
+    "mass": 0.9991062961960848,
+    "relative_error": 0.0025058757352428864
+  },
+  {
+    "scene": "old_signal",
+    "mode": "recent",
+    "budget": 64,
+    "mass": 0.0005982000728235919,
+    "relative_error": 1.1636197420089889
+  },
+  {
+    "scene": "old_signal",
+    "mode": "ideal",
+    "budget": 64,
+    "mass": 0.9994575666984329,
+    "relative_error": 0.0015763802533810328
+  },
+  {
+    "scene": "recent_signal",
+    "mode": "recent",
+    "budget": 32,
+    "mass": 0.9994441653713304,
+    "relative_error": 0.0017655460230316046
+  },
+  {
+    "scene": "recent_signal",
+    "mode": "ideal",
+    "budget": 32,
+    "mass": 0.9994441653713304,
+    "relative_error": 0.0017655460230316046
+  },
+  {
+    "scene": "recent_signal",
+    "mode": "recent",
+    "budget": 64,
+    "mass": 0.9996309036146102,
+    "relative_error": 0.0012455348787329425
+  },
+  {
+    "scene": "recent_signal",
+    "mode": "ideal",
+    "budget": 64,
+    "mass": 0.9996597791369541,
+    "relative_error": 0.0010919270648484059
+  }
+]

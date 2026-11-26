@@ -1,0 +1,14 @@
+--- visible_first.py
++++ round_stream.py
+@@ -20 +20 @@
+-def draft_logits(model, tokens, patch_lengths, frozen, anchor_ids):
++def draft_logits(model, tokens, patch_lengths, frozen, anchor_ids, *, decoder):
+@@ -38,7 +38 @@
+-    extra = length - anchor_ids.shape[1]
+-    ids = torch.cat([anchor_ids, anchor_ids[:, -1:].expand(-1, extra)], dim=1)
+-    mask = cross_attn_mask(ids, patch_lengths, length, cross_attn_k=model.cross_attn_k,
+-                           window=model.cross_attn_window_decoder,
+-                           block_mask=model.cross_attn_use_flex_attention)
+-    logits, _ = model.local_decoder(tokens=tokens, embeds=h, patch_embeds=frozen, cross_mask=mask)
+-    return logits[:, -1].argmax(-1).item()
++    return decoder.predict(model, tokens, h, patch_lengths, frozen, anchor_ids)
