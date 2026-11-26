@@ -1,0 +1,88 @@
+{
+  "documents": 48,
+  "blt_warmups": 192,
+  "blt_measured": 576,
+  "oracle_symbols": 6144,
+  "mismatch_requests": 0,
+  "mismatch_documents": [],
+  "differences": [],
+  "widths": {
+    "1": {
+      "paired_time_s": 420.18480427283794,
+      "bytes_per_s": 18.272229967127863,
+      "median_completion_s": {
+        "32": 1.752041207626462,
+        "128": 6.795124598313123
+      },
+      "p95_visible_s": 0.7765688793733716,
+      "missing_visible": 0,
+      "peak_allocated_bytes": 10010221568,
+      "checked": 267,
+      "changed": 15
+    },
+    "8": {
+      "paired_time_s": 313.97595708444715,
+      "bytes_per_s": 24.45490725907978,
+      "median_completion_s": {
+        "32": 1.2704761419445276,
+        "128": 4.8855732241645455
+      },
+      "p95_visible_s": 0.7756993854418397,
+      "missing_visible": 0,
+      "peak_allocated_bytes": 10010228736,
+      "checked": 333,
+      "changed": 18
+    }
+  },
+  "completion_saving": 0.25276698754538107,
+  "bootstrap_interval": [
+    0.23223478568191314,
+    0.2724483019134232
+  ],
+  "startup_ratio": 0.9988803389440052,
+  "width8_faster_documents": 45,
+  "by_cell_saving": {
+    "hindi-long": 0.15116590689513354,
+    "hindi-short": 0.41424043078982653,
+    "prose-long": 0.057364755473162665,
+    "prose-short": 0.37806151023055334,
+    "python-long": 0.1987287932061984,
+    "python-short": 0.46418254609283593
+  },
+  "confirmed": true,
+  "milestones": {
+    "32": {
+      "documents": 47,
+      "excluded": [
+        "python-long-09"
+      ],
+      "median_s": {
+        "qwen": 0.16174072120338678,
+        "1": 1.7516050413250923,
+        "8": 1.350979559123516
+      },
+      "median_paired_width8_over_qwen": 7.978431528146893,
+      "qwen_faster_than_width8": 47
+    },
+    "128": {
+      "documents": 47,
+      "excluded": [
+        "python-long-09"
+      ],
+      "median_s": {
+        "qwen": 0.4602488651871681,
+        "1": 6.775993479415774,
+        "8": 4.865623777732253
+      },
+      "median_paired_width8_over_qwen": 8.4177289889214,
+      "qwen_faster_than_width8": 47
+    }
+  },
+  "qwen_warm_measured_output_changes": [],
+  "qwen_stop_counts": {
+    "length": 43,
+    "stop": 5
+  },
+  "qwen_first_visible_p95_s": 0.07775853946805,
+  "qwen_missing_visible": 0
+}
