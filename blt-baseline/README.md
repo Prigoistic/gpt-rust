@@ -5,7 +5,11 @@ It adds correctness gates, byte-level measurement, profiling and a guarded
 length-aware entropy path. It is separate from this repository's component
 implementation in `../blt/`; it is not a Rust rewrite or a new BLT model.
 
-## Measured results
+## Phase A inference research
+
+Use the [Phase A handoff](docs/PHASE_A.md) for the current decoding policy, evidence, local tests and GPU replay procedure.
+
+## M0/M1 measured results
 
 Historical Azure T4 measurements from 7 and 17 November 2026:
 

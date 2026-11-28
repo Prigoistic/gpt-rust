@@ -14,10 +14,11 @@ checkout and local authorized checkpoints.
 
 ## BLT measurements and reproduction
 
+The [Phase A handoff](blt-baseline/docs/PHASE_A.md) records the held-out BLT and Qwen/vLLM measurements, the draft decoder profile, offline verification commands and the next native cache trial.
+
 Start with [the native BLT package](blt-baseline/README.md) and its
 [public evidence boundary](blt-baseline/reports/README.md). Numerical code and
-portable timing/output observations are included. Weights, credentials,
-machine-specific configs and large traces are excluded.
+portable timing/output observations are included. The historical M0/M1 export is described in its evidence boundary. Phase A includes run configuration snapshots and compressed request records.
 
 The recorded M1 gains concern padded uncached execution. They do not establish
 superiority over a competent cached BLT engine or the papers' quality/scaling

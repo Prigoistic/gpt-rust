@@ -1,5 +1,11 @@
 # Native BLT status
 
+## Current checkpoint · 29 November 2026
+
+Width-eight verification passed the single-request held-out study. The round-local decoder cache and sparse-routing trial await native GPU execution. See the [Phase A handoff](docs/PHASE_A.md) for the decision gates and restart procedure.
+
+## M0/M1 snapshot · 21 November 2026
+
 M0/M1 measurement milestones are complete. This public package was imported on
 21 November 2026; it preserves the 7/17 November measurements and exact M1
 numerical package source.
