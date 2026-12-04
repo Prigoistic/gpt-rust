@@ -1,6 +1,8 @@
 # BLT inference validation and GPU handoff
 
-**Status as of 29 November 2026.** The width-eight decoder passed held-out greedy parity and latency gates on one Azure T4. The next experiment measures whether reusing local decoder state within a proposal round reduces completion latency. Its native GPU result is pending. The last SSH check timed out on port 22 before authentication.
+## Milestone · 4 December 2026
+
+The round-local decoder KV cache and both recomputation controls are ready for their first A100 run. Local verification passed all 79 tests and reproduced the published M0/M1 and official baseline summaries. The timing results below come from the Azure T4. A100 output parity, peak memory and completion latency remain unmeasured.
 
 ## What ran
 
@@ -31,10 +33,11 @@ From the repository root, use Python 3.12 or later with CPU-capable PyTorch, pyt
 
 The first command checks the original M0/M1 evidence. The test suite also regenerates six Phase A JSON summaries from checked-in records, including the held-out timing, the failed development parity fixture and the fixed-trace cache accounting. Local tests exercise cache resets, positional offsets, rejection handling and sparse selection controls. They require neither model weights nor SSH access. CUDA latency requires a separate native replay.
 
-## Resume on the T4
+## First A100 run
 
-1. Confirm that the assigned host accepts SSH, then run `nvidia-smi -L` and check that the device is available. A port-22 timeout occurs before key authentication. Check the VM public IP and inbound SSH rule if it recurs.
+1. Record the GPU model and count, driver, available memory, OS and dependency versions. Use a run-local copy of the hardware replay configuration. Set `flex_kernel_policy` to `upstream` for the initial A100 run and record the effective policy. The archived T4 configuration uses `t4`.
 2. Recreate or verify the [pinned GPU environment and checkpoint digests](../experiments/phase-a-hardware/REPLAY.md). Prepare the [width-eight development runner and oracles](../experiments/phase-a-development/PROTOCOL.md).
+   Before timing, compare full-prefix greedy IDs on the A100 with the saved T4 oracle for the same prompt. Check the rolling, fixed-start and cached paths against the A100 reference. Preserve the prompt, first differing position and both continuations if the outputs diverge.
 3. Follow the [cache trial commands](../experiments/phase-a-routing/EXPERIMENT.md#replay) with a fresh output directory. Expect 96 records across eight development prose prompts, three implementations, one warmup and three timed repetitions. Retain the request file and summary together.
 4. Advance the cache if every committed byte matches the native oracle and aggregate long-prose completion time falls by at least 10% against **each** control, rolling-window and fixed-start recomputation. If it passes, extend to all 24 development prompts and both output caps. Preserve the first mismatch for diagnosis if parity fails.
 5. After the cache decision, collect real query tensors outside the timed pass. Compare dense attention, a recent slice and ideal blocks at 32 and 64 keys. Include gather cost. A live router requires an end-to-end verified gain over the best control; synthetic attention mass is only a mechanism check.
