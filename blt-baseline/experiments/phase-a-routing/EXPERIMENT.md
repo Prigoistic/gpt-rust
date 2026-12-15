@@ -59,3 +59,18 @@ After assessing the cache gate, collect real append-query tensors in a separate 
 blt/bin/python cache-trial/capture_queries.py "$DEV" "$EXP/phase-a-development/repair.jsonl" cache-trial/captures
 blt/bin/python cache-trial/sparse_probe.py --captures cache-trial/captures > cache-trial/sparse.json
 ```
+
+
+## A100 launch attribution
+
+Use the prepared replay root and the eight-prompt A100 oracle from the pilot. Use the fixed-start arm on `prose-long-00`, with a 16-byte cap and one unprofiled warmup. The driver requires the archived A100 continuation prefix before and after capture. The bootstrap installs the Python 3.12 headers needed for Triton on Ubuntu if they are missing.
+
+```sh
+nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none \
+  --capture-range=cudaProfilerApi --capture-range-end=stop --output=result/attribution \
+  blt/bin/python cache-trial/profile_attribution.py "$DEV" result/a100_oracle.jsonl result/attribution_ids.json
+nsys export --type sqlite --output=result/attribution.sqlite result/attribution.nsys-rep
+blt/bin/python cache-trial/summarize_attribution.py result/attribution.sqlite > result/attribution.json
+```
+
+Keep the capture, SQLite, parity record and summary together. The summary charges each kernel to the smallest BLT NVTX range on its issuing CPU thread at launch time. The counts and durations are exclusive, so kernels issued during entropy forward are charged there even when a patcher or recheck range encloses the launch. Unlinked launches remain visible as `unattributed`. Kernel durations are summed in nanoseconds. Use CUDA API, synchronization and GPU timelines to investigate gaps. Use separate unprofiled trials for completion latency.
