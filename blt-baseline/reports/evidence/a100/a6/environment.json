@@ -1,0 +1,1 @@
+{"python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]", "torch": "2.10.0+cu128", "cuda": "12.8", "xformers": "0.0.35", "gpu": "NVIDIA A100-PCIE-40GB", "weights": {"blt_snapshot": "3738bef71ca45c1ac58783c93c6eee8da6feefc0672113bcccd0a44cfd3cfe1f", "entropy_snapshot": "aa45c5ffae9f528329d146a91356d1d06056b71653beddada39781bfcadb521d"}}

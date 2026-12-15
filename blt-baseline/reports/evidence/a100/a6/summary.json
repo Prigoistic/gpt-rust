@@ -1,0 +1,58 @@
+{
+  "arms": {
+    "eager": {
+      "seconds": {
+        "short": 13.107101728906855,
+        "long": 14.971253754105419
+      },
+      "first_visible_p95_s": 0.17404059879481792,
+      "peak_bytes": 10723629568,
+      "calls": {}
+    },
+    "encoder": {
+      "seconds": {
+        "short": 12.78687211475335,
+        "long": 14.746823676628992
+      },
+      "first_visible_p95_s": 0.17364036291837692,
+      "peak_bytes": 10723629568,
+      "calls": {
+        "encoder_replay": 4928
+      },
+      "long_saving": 0.014990733652810007,
+      "visible_change": -0.002299669612794486,
+      "advance": false
+    },
+    "both": {
+      "seconds": {
+        "short": 9.673030172707513,
+        "long": 11.320593840209767
+      },
+      "first_visible_p95_s": 0.1744066569954157,
+      "peak_bytes": 10723629568,
+      "calls": {
+        "encoder_replay": 4928,
+        "decoder_replay": 44352
+      },
+      "long_saving": 0.24384463544975765,
+      "visible_change": 0.0021032920084889106,
+      "advance": true
+    },
+    "decoder": {
+      "seconds": {
+        "short": 10.012475995579734,
+        "long": 11.62104792939499
+      },
+      "first_visible_p95_s": 0.1739150257781148,
+      "peak_bytes": 10723629568,
+      "calls": {
+        "decoder_replay": 44352
+      },
+      "long_saving": 0.2237759027891525,
+      "visible_change": -0.000721515655385474,
+      "advance": true
+    }
+  },
+  "max_graph_bytes": 713686016,
+  "total_setup_s": 8.592433331068605
+}

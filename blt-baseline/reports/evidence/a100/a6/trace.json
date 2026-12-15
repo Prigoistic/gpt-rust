@@ -1,0 +1,98 @@
+{
+  "blt/both/decoder": {
+    "gpu_active_ns": 37337420,
+    "gpu_uncovered_ns": 97758900,
+    "launch_api_calls": 1692,
+    "launch_api_ns": 23528264,
+    "sync_api_ns": 753938,
+    "wall_ns": 135096320
+  },
+  "blt/both/draft": {
+    "gpu_active_ns": 41893142,
+    "gpu_uncovered_ns": 136702030,
+    "launch_api_calls": 1328,
+    "launch_api_ns": 10188047,
+    "sync_api_ns": 1052390,
+    "wall_ns": 178595172
+  },
+  "blt/both/request": {
+    "gpu_active_ns": 375190063,
+    "gpu_uncovered_ns": 305911256,
+    "launch_api_calls": 6401,
+    "launch_api_ns": 46575541,
+    "sync_api_ns": 226534587,
+    "wall_ns": 681101319
+  },
+  "blt/decoder/decoder": {
+    "gpu_active_ns": 33676016,
+    "gpu_uncovered_ns": 107973829,
+    "launch_api_calls": 1692,
+    "launch_api_ns": 23190421,
+    "sync_api_ns": 446436,
+    "wall_ns": 141649845
+  },
+  "blt/decoder/draft": {
+    "gpu_active_ns": 41988228,
+    "gpu_uncovered_ns": 156014272,
+    "launch_api_calls": 1632,
+    "launch_api_ns": 11797432,
+    "sync_api_ns": 1094560,
+    "wall_ns": 198002500
+  },
+  "blt/decoder/request": {
+    "gpu_active_ns": 374312838,
+    "gpu_uncovered_ns": 324242319,
+    "launch_api_calls": 6401,
+    "launch_api_ns": 47099095,
+    "sync_api_ns": 224789616,
+    "wall_ns": 698555157
+  },
+  "blt/eager/decoder": {
+    "gpu_active_ns": 34725522,
+    "gpu_uncovered_ns": 194584539,
+    "launch_api_calls": 4572,
+    "launch_api_ns": 34743089,
+    "sync_api_ns": 441654,
+    "wall_ns": 229310061
+  },
+  "blt/eager/draft": {
+    "gpu_active_ns": 43019833,
+    "gpu_uncovered_ns": 241923546,
+    "launch_api_calls": 1632,
+    "launch_api_ns": 11383632,
+    "sync_api_ns": 1031903,
+    "wall_ns": 284943379
+  },
+  "blt/eager/request": {
+    "gpu_active_ns": 375027834,
+    "gpu_uncovered_ns": 407843986,
+    "launch_api_calls": 6401,
+    "launch_api_ns": 46373746,
+    "sync_api_ns": 225896056,
+    "wall_ns": 782871820
+  },
+  "blt/encoder/decoder": {
+    "gpu_active_ns": 38354723,
+    "gpu_uncovered_ns": 192495471,
+    "launch_api_calls": 4572,
+    "launch_api_ns": 34357897,
+    "sync_api_ns": 750898,
+    "wall_ns": 230850194
+  },
+  "blt/encoder/draft": {
+    "gpu_active_ns": 42972047,
+    "gpu_uncovered_ns": 232224360,
+    "launch_api_calls": 1328,
+    "launch_api_ns": 10345609,
+    "sync_api_ns": 1068263,
+    "wall_ns": 275196407
+  },
+  "blt/encoder/request": {
+    "gpu_active_ns": 375474968,
+    "gpu_uncovered_ns": 401738937,
+    "launch_api_calls": 6401,
+    "launch_api_ns": 46761144,
+    "sync_api_ns": 225465712,
+    "wall_ns": 777213905
+  }
+}

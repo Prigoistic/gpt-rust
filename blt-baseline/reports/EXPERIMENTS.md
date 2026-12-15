@@ -1,10 +1,48 @@
 # BLT experiment log
 
-**13 December 2026 · Phase A.** The next measurement is a decoder CUDA Graph
-trial against eager execution. Encoder replay passed an isolated test. Request
-latency with graphs and decoder replay parity remain open.
+**16 December 2026 · Phase A.** Decoder CUDA Graph replay passed the
+development gate. Next, measure how often graphs can be reused across unseen
+prompts and how long it takes to recover their setup cost.
 
-## A100 series
+## A6 · Draft CUDA Graphs
+
+On one A100 PCIe 40 GB, the combined arm saved 24.38% on long prose.
+Decoder replay alone saved 22.38% and beat eager execution in all 32 paired
+timed comparisons. Encoder replay alone missed the 10% threshold.
+
+| Draft replay | Long prose (s) | Short prose (s) | Long saving | First-visible p95 (ms) | Decision |
+|---|---:|---:|---:|---:|---|
+| Eager | 14.971 | 13.107 | — | 174.04 | Reference |
+| Encoder | 14.747 | 12.787 | 1.50% | 173.64 | Defer alone |
+| Decoder | 11.621 | 10.012 | 22.38% | 173.92 | Advance |
+| Both | 11.321 | 9.673 | 24.38% | 174.41 | Advance |
+
+Each time sums four per-prompt medians for 128 output bytes. The [protocol](../experiments/phase-a-routing/A6.md)
+used one warmup and four rotated timed repetitions per arm on eight
+development prompts. First-visible p95 pools the 32 timed requests per arm.
+Both advancing arms stayed within the 5% startup regression limit.
+
+* **Correctness.** All 160 matrix requests, 20 smoke requests and eight
+  profile requests matched the A100 oracle prefix, eager proposals and target
+  patch lengths. No eager fallback occurred in a graph-enabled stage.
+* **Mechanism.** In the separate 16-byte prose-long-00 profile, decoder-only
+  replay cut decoder launches from 4,572 to 1,692. Decoder wall time fell
+  from 229.31 to 141.65 ms. Recorded GPU activity fell from 34.73 to 33.68 ms.
+  The uncovered interval includes host work and synchronization.
+* **Scope.** Graphs were warmed separately for each prompt. Setup and replay
+  checks took 8.59 s across eight prompts, excluded from timed measurements.
+  Incremental graph allocation peaked at 681 MiB. All timed arms shared the
+  resident bank. Cold starts, unseen shapes and concurrent serving remain open.
+* **Environment.** The host ran on 15 December UTC (16 December IST), with
+  driver 580.178.04, CUDA 12.8, PyTorch 2.10.0 and Nsight Systems 2024.6.2.
+  The first workload attempt lacked PyArrow in system Python. The pinned BLT
+  environment reproduced the frozen workload. The prior A100 oracle was unchanged.
+
+Review the [request measurements](evidence/a100/a6/requests.jsonl),
+[summary](evidence/a100/a6/summary.json), [Nsight ranges](evidence/a100/a6/trace.json),
+[environment](evidence/a100/a6/environment.json) and [source and archive hashes](evidence/a100/a6/manifest.json).
+
+## Earlier A100 series
 
 All five runs used an A100 PCIe 40 GB, driver 595.112.07 and upstream BLT
 `9774ed4fcc78313f9f218295f3d7e4decdadf2ae`. Dates follow the captured host
@@ -65,9 +103,17 @@ From `blt-baseline/` run the offline checks with Python 3.
 ```sh
 python3 scripts/verify_published.py
 python3 scripts/verify_a100.py
+python3 scripts/verify_a6.py
 ```
 
-The A100 check recomputes aggregates and compares SHA-256 digests of compact
+The A6 verifier checks the schedule, parity digests, timing statistics,
+replay counts, decisions and range accounting. Digests cover compact JSON
+arrays of IDs, proposals and patch lengths. The original 24 files passed
+SHA-256 verification and SQLite passed `PRAGMA quick_check`. The public
+projection excludes model outputs and raw traces. Recomputing ranges from
+scratch requires the original SQLite database.
+
+The earlier A100 check recomputes aggregates and compares SHA-256 digests of compact
 JSON integer ID arrays. It checks the exported observations only. The original
 89 files passed checksum verification and four SQLite databases passed
 `PRAGMA quick_check` during export. Original hashes apply to the private files.

@@ -1,5 +1,13 @@
 # BLT inference validation and GPU handoff
 
+## A100 update · 16 December 2026
+
+The [experiment log](../reports/EXPERIMENTS.md) covers the cache trial, attribution,
+precision and A6. The decoder cache missed its gate. Decoder and combined CUDA
+Graph replay passed the warm development gate. See the [A6 protocol](../experiments/phase-a-routing/A6.md)
+for the four-arm replay and limitations. The handoff below records the original
+T4 decision and A100 trial plan.
+
 ## Milestone · 4 December 2026
 
 The round-local decoder KV cache and both recomputation controls are ready for their first A100 run. Local verification passed all 79 tests and reproduced the published M0/M1 and official baseline summaries. The timing results below come from the Azure T4. A100 output parity, peak memory and completion latency remain unmeasured.
