@@ -1,0 +1,92 @@
+{
+  "cache": {
+    "archive": "output/a100-64931496/export",
+    "host_date": "Wed Dec  9 12:59:13 2026",
+    "gpu": "A100-PCIE-40GB",
+    "driver": "595.112.07",
+    "upstream": "9774ed4fcc78313f9f218295f3d7e4decdadf2ae",
+    "verified_files": 34,
+    "manifest_sha256": "77a631d595870e686aae0713a8c766eff79ac886e7734bfc93efed6a0b5a8c2c",
+    "source_sha256": {
+      "result/a100_oracle.jsonl": "d74009f64289bf4cd85a386e5c9cb06adabd5e321da1c64aa3e8ea373d1bc7cb",
+      "result/a100_oracle.py": "099dee9a0b358b12ce396799a449cc32c9ddcf0f7b530a6bbd7a58dffae2304f",
+      "result/a100_vs_t4.json": "298836de2a44853c852249cc2314c2265807114d5800df760a4b2e1dd5d3ccd4",
+      "result/blt-config.json": "1115d05835ad71e0452669837aba6ace65d41b27f2675179c64aae6c2c1ab973",
+      "result/cache.nsys-rep": "a9fc341345c86fe234f1e3cbb2171f875c735ed1682194faef7adb7d9270c1c9",
+      "result/cache.sqlite": "d54eda5f73dbf2733c54ba6fa59fad70f600f7ffc51315fa498ef4873fcbbf52",
+      "result/native.nsys-rep": "3033e8d51e71eaf4d934dd546a7f81427e47143f42e2687b717a7fdf863993dd",
+      "result/native.sqlite": "fa8cf02dc757cb437db98711abc29ec3832876ec9d39cb1dab6b01f7c26c26fe",
+      "result/pilot.jsonl": "04e45883a49aed4f318200202e746582eb6a2c9666a5e8d7f518a2793f259a81",
+      "result/preflight.json": "d33132907191d46e4a3d74adac1f94857978e1f43c26ac0e9d9ae6b0dbb286f1",
+      "result/preflight.py": "d61ff1a8e45c0459362c38e5731ceeb6072d43e19a5c326181c002359f062cf3",
+      "result/profile_cache.py": "47bc8e4e1fee477df75b43d15330effe7f02f2c65c34a6a29ba47edeb6025521",
+      "result/profile_ids.json": "4877cc18c2a1d0bbe2295e24df00b23fa65febc62f61421ed1fba0d860c9bce4",
+      "result/summary.json": "d97438fe439208cb1dc8f1cdc09b4a08ed5c3500e349134cbf3fae19566b6fd2",
+      "t4-gated-pilot/pilot.jsonl": "cbc18955086134b9114c64ba61f06d68b551d35fb6d886c9df0d855e528f968f"
+    }
+  },
+  "attribution": {
+    "archive": "output/a100-attribution-64954973",
+    "host_date": "Wed Dec  9 18:32:44 2026",
+    "gpu": "A100-PCIE-40GB",
+    "driver": "595.112.07",
+    "upstream": "9774ed4fcc78313f9f218295f3d7e4decdadf2ae",
+    "verified_files": 14,
+    "manifest_sha256": "17fb09d7cdbb4d819bf72b21957d313619407bd72f598b375375476100aaa4cd",
+    "source_sha256": {
+      "a100_oracle.jsonl": "d74009f64289bf4cd85a386e5c9cb06adabd5e321da1c64aa3e8ea373d1bc7cb",
+      "attribution.json": "9e789a0de5bf6d95bd1e6076863599d98b06f6912afd38c0ff65fc201f60a90b",
+      "attribution.nsys-rep": "13e6b1fa6dd7c03d6693105288af81fb0b551771cd635cfd5d1de2370d96411e",
+      "attribution.sqlite": "70d488a2097e4ba5a7d81fc126104c1d837adeec3b8c7e776164ccf92487e2a7",
+      "attribution_ids.json": "c482d4d72dd9c0ebad8578725f57170f64acdb2047ab85c870240b516495c02c",
+      "blt-config.json": "1115d05835ad71e0452669837aba6ace65d41b27f2675179c64aae6c2c1ab973"
+    }
+  },
+  "precision": {
+    "archive": "experiments/entropy-precision/results-64977782",
+    "host_date": "Wed Dec  9 19:07:59 2026",
+    "gpu": "A100-PCIE-40GB",
+    "driver": "595.112.07",
+    "upstream": "9774ed4fcc78313f9f218295f3d7e4decdadf2ae",
+    "verified_files": 10,
+    "manifest_sha256": "daa96e729d01b08c05dcdb06696f670b528f707f79a89fb444d4212e3fb162a1",
+    "source_sha256": {
+      "result/blt-config.json": "1115d05835ad71e0452669837aba6ace65d41b27f2675179c64aae6c2c1ab973",
+      "result/precision.py": "ae3b402032bca112c2f75c8f99377b0266c18e31657a693e1b8625d15075b190",
+      "result/precision.jsonl": "cbe0e90902b4fc507ae4cb7e985dd79e6ec1f1e2b1863bb7d03a1e05cafc7cf7"
+    }
+  },
+  "latency": {
+    "archive": "experiments/entropy-precision/followup/results-65475543",
+    "host_date": "Sat Dec 12 15:32:28 2026",
+    "gpu": "A100-PCIE-40GB",
+    "driver": "595.112.07",
+    "upstream": "9774ed4fcc78313f9f218295f3d7e4decdadf2ae",
+    "verified_files": 14,
+    "manifest_sha256": "d988654727a7e4b2ceef17c975cdb4d1a4d22c877a401cd2a15ae4fd7003b524",
+    "source_sha256": {
+      "result/blt-config.json": "1115d05835ad71e0452669837aba6ace65d41b27f2675179c64aae6c2c1ab973",
+      "result/latency.jsonl": "ab9ed13ac83f2ac243e4543720d0875c13bc47784044541591cb1d2af917445a",
+      "result/precision.py": "ae3b402032bca112c2f75c8f99377b0266c18e31657a693e1b8625d15075b190",
+      "result/followup.py": "dc1975192e65e13e7464fc13fdb5e2c0900f6c2751f8e54140d9bd6b46ab0a4b",
+      "result/fp16-diagnosis.json": "f8525763b87d70eacdafae0da21700f2ff3b4341d0bd9a48c7fc74e4e54add10"
+    }
+  },
+  "graphs": {
+    "archive": "experiments/launch-graphs/results-65500878",
+    "host_date": "Sat Dec 12 18:37:28 2026",
+    "gpu": "A100-PCIE-40GB",
+    "driver": "595.112.07",
+    "upstream": "9774ed4fcc78313f9f218295f3d7e4decdadf2ae",
+    "verified_files": 17,
+    "manifest_sha256": "20698e2061558b451aaac5dbce279feb37e7e1a3f0a2c2dd5f54bee9877bc25e",
+    "source_sha256": {
+      "result/blt-config.json": "1115d05835ad71e0452669837aba6ace65d41b27f2675179c64aae6c2c1ab973",
+      "result/graph_probe.py": "285b9804f1dc56d1815fe0cf3c080a45bd1c3928b00049495375447a5925ebe9",
+      "result/encoder.sqlite": "54a70a271973217c39edf118bfa3d3bf0ceed090b7d48768e173ecfa2727ed49",
+      "result/profile.json": "8a0e0b41b9d6381b40f9f37f5a8bffa78f5c86de958a18c3fa54a6f2f2f9e8c1",
+      "result/timing.json": "b4e7a4047e81c261a182debc1ad63adf5c52ff2d603b5f13492d5502e4111607",
+      "result/encoder.nsys-rep": "f6f43a956cb8ab9aacc1a9082f824da687263f9be37f1261cb2c597b4a201961"
+    }
+  }
+}

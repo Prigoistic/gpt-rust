@@ -1,6 +1,10 @@
 # Native BLT status
 
-## Current checkpoint · 29 November 2026
+## Current checkpoint · 13 December 2026
+
+The [experiment log](reports/EXPERIMENTS.md) indexes the earlier studies and five A100 runs. The decoder cache missed its gate, so sparse routing remains deferred. Encoder CUDA Graph replay passed an isolated test. Decoder replay and end-to-end timing remain open.
+
+## Previous checkpoint · 29 November 2026
 
 Width-eight verification passed the single-request held-out study. The round-local decoder cache and sparse-routing trial await native GPU execution. See the [Phase A handoff](docs/PHASE_A.md) for the decision gates and restart procedure.
 

@@ -1,0 +1,28 @@
+{
+  "blt/draft": {
+    "kernel_ns": 41850473,
+    "kernels": 6204
+  },
+  "blt/entropy_forward": {
+    "fp32_attention_ns": 30346649,
+    "kernel_ns": 288142517,
+    "kernels": 1572,
+    "sgemm_ns": 229880911
+  },
+  "blt/patcher": {
+    "kernel_ns": 931591,
+    "kernels": 342
+  },
+  "blt/recheck": {
+    "kernel_ns": 11419917,
+    "kernels": 1000
+  },
+  "blt/request": {
+    "kernel_ns": 238848,
+    "kernels": 69
+  },
+  "blt/target": {
+    "kernel_ns": 29798719,
+    "kernels": 3418
+  }
+}

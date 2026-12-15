@@ -11,3 +11,9 @@ hf-weights/
 configs/*.local.json
 *.pem
 *.key
+
+# Local profiling captures
+*.nsys-rep
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

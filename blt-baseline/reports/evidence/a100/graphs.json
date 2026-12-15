@@ -1,0 +1,86 @@
+{
+  "exact": true,
+  "setup_ms": 30.301927006803453,
+  "timings": {
+    "eager": [
+      {
+        "wall_ms_per_step": 0.5989254368614638,
+        "stream_ms_per_step": 0.5984470248222351
+      },
+      {
+        "wall_ms_per_step": 0.6002579684718512,
+        "stream_ms_per_step": 0.5999199748039246
+      },
+      {
+        "wall_ms_per_step": 0.5952127812633989,
+        "stream_ms_per_step": 0.5948479771614075
+      },
+      {
+        "wall_ms_per_step": 0.599618797423318,
+        "stream_ms_per_step": 0.5992640256881714
+      },
+      {
+        "wall_ms_per_step": 0.596319561736891,
+        "stream_ms_per_step": 0.5959680080413818
+      },
+      {
+        "wall_ms_per_step": 0.6020949058438418,
+        "stream_ms_per_step": 0.6017600297927856
+      },
+      {
+        "wall_ms_per_step": 0.5971790160401724,
+        "stream_ms_per_step": 0.5968319773674011
+      },
+      {
+        "wall_ms_per_step": 0.5996502659399994,
+        "stream_ms_per_step": 0.5993120074272156
+      },
+      {
+        "wall_ms_per_step": 0.6000518114888109,
+        "stream_ms_per_step": 0.5996800065040588
+      }
+    ],
+    "graph": [
+      {
+        "wall_ms_per_step": 0.2705662827793276,
+        "stream_ms_per_step": 0.2701919972896576
+      },
+      {
+        "wall_ms_per_step": 0.2704735943552805,
+        "stream_ms_per_step": 0.2701280117034912
+      },
+      {
+        "wall_ms_per_step": 0.2706534851313336,
+        "stream_ms_per_step": 0.27030399441719055
+      },
+      {
+        "wall_ms_per_step": 0.27059867170464713,
+        "stream_ms_per_step": 0.27025601267814636
+      },
+      {
+        "wall_ms_per_step": 0.27075396792497486,
+        "stream_ms_per_step": 0.2703999876976013
+      },
+      {
+        "wall_ms_per_step": 0.27077838967670687,
+        "stream_ms_per_step": 0.2704159915447235
+      },
+      {
+        "wall_ms_per_step": 0.27076915648649447,
+        "stream_ms_per_step": 0.2704159915447235
+      },
+      {
+        "wall_ms_per_step": 0.27533110915101133,
+        "stream_ms_per_step": 0.2749919891357422
+      },
+      {
+        "wall_ms_per_step": 0.270771985015017,
+        "stream_ms_per_step": 0.2704159915447235
+      }
+    ]
+  },
+  "median_wall_ms_per_step": {
+    "eager": 0.599618797423318,
+    "graph": 0.27075396792497486
+  }
+}
