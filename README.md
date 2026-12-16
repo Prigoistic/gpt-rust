@@ -1,4 +1,4 @@
-# gpt-rust
+# tsar-inference-engine
 
 Experiments in tokenization and raw-byte language-model execution.
 
