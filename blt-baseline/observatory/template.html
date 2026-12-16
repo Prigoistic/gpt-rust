@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>BLT / Inference observatory</title>
+  <style>
+    :root {
+      --bg: #f6f6f1;
+      --paper: #fffffc;
+      --ink: #182623;
+      --muted: #586760;
+      --line: #d6dcd3;
+      --accent: #016859;
+      --warm: #bd5223;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+    header {
+      background: #132e2a;
+      color: #f2faf5;
+    }
+    header > div,
+    main {
+      max-width: 1240px;
+      padding: 0 40px;
+      margin: auto;
+    }
+    header > div,
+    .row,
+    nav,
+    .heading,
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header > div {
+      height: 65px;
+    }
+    header strong {
+      font-size: 17px;
+      letter-spacing: -0.4px;
+    }
+    header svg {
+      width: 30px;
+      fill: #addec8;
+    }
+    nav {
+      gap: 28px;
+      height: 100%;
+      margin-left: 25px;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      background: none;
+      border: 0;
+    }
+    nav button {
+      color: #c1cec9;
+      height: 100%;
+      border-bottom: 3px solid transparent;
+      padding: 3px 0 0;
+    }
+    nav button[aria-pressed="true"] {
+      border-color: #a9e8c4;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.77;
+    }
+    #connection {
+      margin-left: auto;
+      font: 12px var(--mono);
+      color: #d1e2d8;
+    }
+    #connection:before {
+      content: "";
+      display: inline-block;
+      background: #95a9a0;
+      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      margin-right: 8px;
+    }
+    #connection.online:before {
+      background: #b8fa70;
+    }
+    main {
+      padding-bottom: 36px;
+    }
+    .heading,
+    .row {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .heading {
+      margin: 30px 0 22px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 550;
+      letter-spacing: -1.35px;
+      line-height: 1.22;
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.35px;
+    }
+    small,
+    .meta {
+      font: 11px/1.6 var(--mono);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    p {
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    select,
+    .switch {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .switch {
+      gap: 0;
+      padding: 3px;
+    }
+    .switch button {
+      padding: 5px 12px;
+      border-radius: 3px;
+    }
+    .switch button[aria-pressed="true"] {
+      background: #dfede6;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 2.15fr;
+      padding: 0;
+    }
+    .focus {
+      padding: 26px;
+      border-right: 1px solid var(--line);
+      background: #edf3ec;
+      border-radius: 6px 0 0 6px;
+    }
+    .big {
+      font-size: clamp(42px, 4.6vw, 66px);
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -3px;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+    .focus strong {
+      font-weight: 550;
+      font-size: 16px;
+    }
+    .focus p {
+      font-size: 13px;
+      margin-top: 13px;
+      max-width: 38ch;
+    }
+    .plot {
+      padding: 20px 26px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 102px 1fr 77px;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 7px 0;
+      text-align: left;
+    }
+    .bar span:last-child {
+      text-align: right;
+      font: 13px var(--mono);
+    }
+    .rail {
+      height: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #edf0eb,
+        #edf0eb calc(25% - 1px),
+        #dce2db calc(25% - 1px),
+        #dce2db 25%
+      );
+    }
+    .rail i {
+      display: block;
+      height: 100%;
+      background: #96aaa1;
+    }
+    .bar:first-child i {
+      background: #435751;
+    }
+    .bar[aria-pressed="true"] i {
+      background: var(--accent);
+    }
+    .bar[aria-pressed="true"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .bar[aria-pressed="true"] span:first-child:before {
+      content: "› ";
+      font-weight: bold;
+    }
+    #bars {
+      margin: 10px 0;
+    }
+    .caption {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 18px 0 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+      gap: 10px;
+    }
+    .numbers div {
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+    .numbers div:first-child {
+      padding: 0;
+      border: 0;
+    }
+    .numbers b {
+      display: block;
+      font: 500 21px/1.45 var(--mono);
+      letter-spacing: -0.9px;
+    }
+    .numbers em {
+      font: 12px var(--mono);
+      color: var(--muted);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 150px;
+      cursor: crosshair;
+    }
+    input {
+      accent-color: var(--accent);
+      width: 100%;
+      margin: 4px 0 9px;
+    }
+    .read {
+      font: 12px var(--mono);
+      color: var(--accent);
+      min-height: 18px;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    details {
+      margin: 12px 0;
+    }
+    .table {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: right;
+      font: 13px var(--mono);
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font: 12px sans-serif;
+      color: var(--muted);
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    code {
+      font: 12px var(--mono);
+      overflow-wrap: anywhere;
+    }
+    #pairplot {
+      height: 235px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 9px;
+      background: var(--accent);
+      margin-right: 7px;
+    }
+    .legend span + span:before {
+      background: var(--warm);
+    }
+    progress {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 800px) {
+      main,
+      header > div {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      header > div {
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        gap: 8px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        height: 42px;
+        gap: 20px;
+        font-size: 13px;
+      }
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .focus {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .focus p {
+        max-width: none;
+      }
+      .focus,
+      .plot,
+      .panel:not(.split) {
+        padding: 16px;
+      }
+      .numbers {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .numbers div:nth-child(odd) {
+        padding: 0;
+        border: 0;
+      }
+      .bar {
+        grid-template-columns: 83px 1fr 62px;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .bar span:last-child {
+        font-size: 11px;
+      }
+      .heading {
+        margin-top: 20px;
+      }
+      small {
+        font-size: 10px;
+      }
+      #connection {
+        font-size: 10px;
+      }
+      .switch button {
+        padding: 4px 8px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <svg viewBox="0 0 30 28" aria-hidden="true">
+        <path
+          d="M0 12h4v4H0zM6 6h4v16H6zM12 0h4v28h-4zM18 8h4v12h-4zM24 4h4v20h-4z"
+        /></svg
+      ><strong>BLT / Lab</strong>
+      <nav>
+        <button data-tab="a">A100 replay</button
+        ><button data-tab="t">BLT vs Qwen</button
+        ><button data-tab="l">Runs</button>
+      </nav>
+      <span id="connection">Archive</span>
+    </div>
+  </header>
+  <main>
+    <section id="a">
+      <div class="heading">
+        <div>
+          <small
+            >A6 &nbsp; / &nbsp; A100 PCIe 40 GB &nbsp; / &nbsp; 16 Dec
+            2026</small
+          >
+          <h1>Draft decoder performance</h1>
+          <p>
+            BLT-1B · Width 8 · 128 output bytes · Warm, single-request inference
+          </p>
+        </div>
+        <div class="switch" id="band">
+          <button data-band="long">Long prose</button
+          ><button data-band="short">Short prose</button>
+        </div>
+      </div>
+      <div class="panel split">
+        <div class="focus">
+          <small id="selected"></small>
+          <div class="big" id="gain"></div>
+          <strong id="focusTitle"></strong>
+          <p id="meaning"></p>
+        </div>
+        <div class="plot">
+          <div class="row">
+            <h2>Completion time</h2>
+            <select id="prompt" aria-label="A6 prompt"></select>
+          </div>
+          <div id="bars"></div>
+          <div class="caption" id="sample"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>Nsight timeline</h2>
+            <p class="caption">
+              Separate 16-byte capture · prose-long-00 · Decoder totals · Orange
+              height = GPU busy fraction
+            </p>
+          </div>
+          <div class="row">
+            <select aria-label="Trace arm" id="arm"></select
+            ><select aria-label="Magnification" id="zoom">
+              <option value="1">1× full request</option>
+              <option value="4">4× zoom</option>
+              <option value="16">16× zoom</option>
+              <option value="64">64× zoom</option>
+            </select>
+          </div>
+        </div>
+        <div id="traceNumbers" class="numbers"></div>
+        <canvas
+          id="timeline"
+          aria-label="Time-aligned CPU draft and decoder ranges and GPU activity"
+        ></canvas>
+        <input
+          type="range"
+          aria-label="Timeline position"
+          id="seek"
+          min="0"
+          max="1000"
+          value="500"
+        />
+        <div id="inspect" class="read"></div>
+        <details>
+          <summary>How to interpret the trace</summary>
+          <p>
+            The bars show elapsed time from request start. Draft and decoder are
+            nested CPU ranges. Orange height shows the busy fraction in each
+            time bin. GPU activity is the union of kernels, copies and memsets
+            across the device. Gaps can include waiting, synchronization and
+            host work. Zoom to distinguish short operations. Metrics above the
+            lanes cover all 16 decoder calls, even when zoomed.
+          </p>
+        </details>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <h2>Request measurements</h2>
+          <small>Four timed repeats per prompt</small>
+        </div>
+        <div id="runs" class="table"></div>
+        <p class="caption">
+          Warmups excluded. The graph bank was rebuilt per prompt. Setup and
+          replay checks took 8.59 s in total across eight prompts. Each run
+          shared the resident bank.
+        </p>
+      </div>
+    </section>
+    <section id="t" hidden>
+      <div class="heading">
+        <div>
+          <small
+            >Held-out study &nbsp; / &nbsp; Azure T4 &nbsp; / &nbsp; November
+            2026</small
+          >
+          <h1>BLT vs Qwen through vLLM</h1>
+          <p>
+            Verified width-eight BLT versus Qwen2.5-1.5B Base · Delivered UTF-8
+            bytes
+          </p>
+        </div>
+        <div class="row">
+          <select id="group" aria-label="Prompt group">
+            <option value="">All prompts</option>
+            <option>long</option>
+            <option>short</option>
+            <option>prose</option>
+            <option>python</option>
+            <option>hindi</option></select
+          ><select id="bytes" aria-label="Payload milestone">
+            <option value="2">128 bytes</option>
+            <option value="1">32 bytes</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Time to reach the payload</h2>
+        <div id="ratios" class="numbers"></div>
+        <div class="legend">
+          <span>BLT · in process</span><span>Qwen · vLLM stream</span>
+        </div>
+        <canvas
+          id="pairplot"
+          aria-label="Paired delivery latencies sorted by BLT time"
+        ></canvas>
+        <div class="read" id="inspectPair"></div>
+        <p>
+          Each line joins two times for one prompt. The headline is the median
+          of prompt-level ratios. One document ended after two Qwen bytes and is
+          excluded.
+        </p>
+      </div>
+      <div class="panel">
+        <h2>Why this stays separate from A6</h2>
+        <p>
+          The T4 ran different models with different outputs. BLT used three
+          measured repetitions and Qwen used one. A6 measured two ways of
+          running the same BLT checkpoint on an A100. There is no matched A100
+          Qwen run here.
+        </p>
+        <div id="pairs" class="table"></div>
+      </div>
+    </section>
+    <section id="l" hidden>
+      <div class="heading">
+        <div>
+          <small>Telemetry &nbsp; / &nbsp; Read only</small>
+          <h1>Experiment runs</h1>
+          <p id="liveSource"></p>
+        </div>
+        <select id="run" style="max-width: 100%" aria-label="Select run">
+          <option value="">Follow latest</option>
+        </select>
+      </div>
+      <div class="panel">
+        <h2 id="phase"></h2>
+        <div class="numbers" id="liveNumbers"></div>
+        <p id="identity"></p>
+        <p id="last"></p>
+      </div>
+      <div class="panel" id="summary" hidden>
+        <h2>Reported metrics</h2>
+        <div id="metrics" class="table"></div>
+      </div>
+      <div class="panel" id="ranges" hidden>
+        <div class="row">
+          <h2>Nsight ranges</h2>
+          <select id="capture" aria-label="Capture arm"></select>
+        </div>
+        <div id="replay">
+          <canvas
+            id="runTimeline"
+            aria-label="GPU activity from exported trace"
+          ></canvas
+          ><input
+            type="range"
+            id="position"
+            min="0"
+            max="1000"
+            value="500"
+            aria-label="Capture position"
+          />
+          <div class="read" id="cursor"></div>
+        </div>
+        <div id="stages" class="table"></div>
+      </div>
+      <div class="panel" id="activity" hidden>
+        <h2>Recent timed requests</h2>
+        <canvas
+          id="livePlot"
+          aria-label="Recent elapsed times in completion order"
+        ></canvas>
+        <div id="current" class="read"></div>
+        <div class="table" id="groups"></div>
+      </div>
+      <div class="panel" id="gpuPanel" hidden>
+        <h2>SSH host · GPU utilization</h2>
+        <canvas
+          id="gpuPlot"
+          aria-label="GPU utilization over recent SSH samples"
+        ></canvas>
+        <div id="gpuStat" class="read"></div>
+      </div>
+      <div class="panel">
+        <h2>Automatic discovery</h2>
+        <p>
+          Save experiment output under <code>blt-baseline/runs/</code>. Use a
+          distinct directory per run. This page reads flushed records and
+          exported traces. Status reflects the last recorded event. A stopped process can leave a stale status.
+        </p>
+      </div>
+    </section>
+    <footer class="row">
+      <span
+        >tsar-inference-engine &nbsp; / &nbsp; 9c0f30f &nbsp; · &nbsp; Recorded
+        results stay separate from live telemetry.</span
+      ><a
+        href="https://github.com/Prigoistic/tsar-inference-engine/blob/9c0f30f/blt-baseline/reports/EXPERIMENTS.md"
+        >Research log ↗</a
+      >
+    </footer>
+  </main>
+  <script type="application/json" id="archive">
+    /*DATA*/
+  </script>
+  <script>
+    const data = JSON.parse(document.getElementById("archive").textContent);
+    const $ = (s) => document.getElementById(s),
+      labels = {
+        eager: "Eager",
+        encoder: "Encoder",
+        decoder: "Decoder",
+        both: "Both",
+      },
+      keys = Object.keys(labels);
+    let band = "long",
+      arm = "decoder",
+      tab = "a",
+      lastState = {};
+    const fmt = (v, n = 2) => v.toFixed(n),
+      med = (a) => {
+        let b = a.slice().sort((x, y) => x - y);
+        return (
+          (b[Math.floor(b.length / 2)] + b[Math.ceil(b.length / 2) - 1]) / 2
+        );
+      };
+    const nums = (id, rows) =>
+      ($(id).innerHTML = rows
+        .map(
+          ([a, b, d]) =>
+            "<div><small>" +
+            a +
+            "</small><b>" +
+            b +
+            "</b><em>" +
+            d +
+            "</em></div>",
+        )
+        .join(""));
+    function table(id, head, rows) {
+      let t = document.createElement("table");
+      for (let r of [head, ...rows]) {
+        let tr = t.insertRow();
+        for (let v of r) {
+          let cell = document.createElement(r === head ? "th" : "td");
+          cell.textContent = v;
+          tr.append(cell);
+        }
+      }
+      $(id).replaceChildren(t);
+    }
+    function canvas(id) {
+      let el = $(id),
+        w = el.clientWidth,
+        h = el.clientHeight,
+        d = devicePixelRatio || 1;
+      el.width = w * d;
+      el.height = h * d;
+      let g = el.getContext("2d");
+      g.scale(d, d);
+      g.font = "11px monospace";
+      return { g, w, h };
+    }
+    function filters() {
+      document
+        .querySelectorAll("[data-band]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", b.dataset.band === band),
+        );
+      $("prompt").replaceChildren(
+        new Option("All four prompts", ""),
+        ...[...new Set(data.samples.map((r) => r[0]))]
+          .sort()
+          .filter((n) => n.includes(band))
+          .map((n) => new Option(n, n)),
+      );
+      a100();
+    }
+    function a100() {
+      let name = $("prompt").value;
+      let names = [...new Set(data.samples.map((r) => r[0]))]
+        .filter((p) => (name ? p === name : p.includes(band)))
+        .sort();
+      const values = (p, k) =>
+        data.samples
+          .filter((r) => r[0] === p && r[2] === k)
+          .sort((a, b) => a[1] - b[1])
+          .map((r) => r[3]);
+      const total = (k) => names.reduce((s, p) => s + med(values(p, k)), 0);
+      let ref = total("eager"),
+        t = total(arm),
+        gain = 100 * (1 - t / ref);
+      $("selected").textContent = labels[arm] + " / BLT eager reference";
+      $("gain").textContent =
+        arm === "eager" ? fmt(t, 3) + " s" : fmt(Math.abs(gain)) + "%";
+      $("focusTitle").textContent =
+        arm === "eager"
+          ? "Baseline duration"
+          : gain >= 0
+            ? "less time than eager"
+            : "more time than eager";
+      $("meaning").textContent =
+        arm === "eager"
+          ? "Select a graph configuration to compare it with this baseline."
+          : fmt(ref, 3) +
+            " s → " +
+            fmt(t, 3) +
+            " s. " +
+            fmt((Math.abs(ref - t) / names.length) * 1000, 1) +
+            " ms " +
+            (gain >= 0 ? "saved" : "added") +
+            " per request on average across the selected prompt medians.";
+      let max = Math.max(...keys.map(total));
+      $("bars").innerHTML = keys
+        .map(
+          (k) =>
+            '<button class="bar" aria-pressed="' +
+            (arm === k) +
+            '" data-arm="' +
+            k +
+            '"><span>' +
+            labels[k] +
+            '</span><div class="rail"><i style="width:' +
+            (100 * total(k)) / max +
+            '%"></i></div><span>' +
+            fmt(total(k), 3) +
+            " s</span></button>",
+        )
+        .join("");
+      $("sample").textContent =
+        (name ? "Median of four repetitions." : "Sum of four prompt medians.") +
+        " Select a bar to inspect its trace.";
+      table(
+        "runs",
+        [
+          "Prompt · " + labels[arm],
+          "Rep 1",
+          "Rep 2",
+          "Rep 3",
+          "Rep 4",
+          "Median",
+        ],
+        names.map((p) => {
+          let a = values(p, arm);
+          return [p, ...a.map((v) => fmt(v, 3) + " s"), fmt(med(a), 3) + " s"];
+        }),
+      );
+      $("arm").value = arm;
+      let r = data.trace["blt/" + arm + "/decoder"],
+        e = data.trace["blt/eager/decoder"];
+      nums(
+        "traceNumbers",
+        [
+          ["Wall time", "wall_ns"],
+          ["GPU active", "gpu_active_ns"],
+          ["Uncovered", "gpu_uncovered_ns"],
+          ["Launch calls", "launch_api_calls"],
+        ].map(([label, key]) => {
+          let f = (v) =>
+            key.endsWith("_ns")
+              ? fmt(v / 1e6) + " ms"
+              : v.toLocaleString("en-US");
+          return [label, f(r[key]), "Eager " + f(e[key])];
+        }),
+      );
+      timeline();
+    }
+    function timeline(
+      t = data.lines[arm],
+      id = "timeline",
+      slider = "seek",
+      detail = "inspect",
+    ) {
+      let { g, w, h } = canvas(id),
+        left = 76,
+        right = w - 18,
+        width = right - left,
+        z = id === "timeline" ? +$("zoom").value : 1,
+        span = t.ms / z,
+        center = (+$(slider).value / 1000) * t.ms,
+        start = Math.max(0, Math.min(t.ms - span, center - span / 2));
+      const scale = (a) => left + ((a - start) * width) / span;
+      let ticks = Math.max(2, Math.floor(width / 100));
+      for (let j = 0; j <= ticks; j++) {
+        let x = left + (width * j) / ticks;
+        g.fillStyle = "#e4eae6";
+        g.fillRect(x, 22, 1, h - 24);
+        g.fillStyle = "#526760";
+        g.textAlign = "center";
+        g.fillText(fmt(start + (span * j) / ticks, z > 4 ? 1 : 0), x, 14);
+      }
+      g.textAlign = "left";
+      g.fillText("ms", 0, 14);
+      let hits = [];
+      [
+        ["draft", "Draft", "#b3c7bc"],
+        ["decoder", "Decoder", "#006859"],
+        ["gpu", "GPU", "#c45826"],
+      ].forEach(([k, l, col], i) => {
+        let y = 31 + i * 41;
+        g.fillStyle = "#40544d";
+        g.fillText(l, 0, y + 16);
+        g.fillStyle = "#f1f4f0";
+        g.fillRect(left, y, width, 26);
+        let coverage = new Float64Array(width);
+        const size = t.ms / t.busy.length;
+        if (k === "gpu")
+          hits.push(
+            "GPU " +
+              t.busy[Math.min(t.busy.length - 1, Math.floor(center / size))] +
+              "% busy in bin",
+          );
+        (k === "gpu" ? t.busy : t[k]).forEach((range, j) => {
+          const [a, b] = k === "gpu" ? [j * size, (j + 1) * size] : range;
+          if (k !== "gpu" && a <= center && center < b)
+            hits.push(l + " " + (j + 1));
+          if (b < start || a > start + span) return;
+          let x = Math.max(left, scale(a)),
+            dx = Math.min(right, scale(b)) - x;
+          if (k === "gpu") {
+            const lo = x - left,
+              hi = lo + dx;
+            for (let bin = Math.floor(lo); bin < hi && bin < width; bin++)
+              coverage[bin] +=
+                ((Math.min(hi, bin + 1) - Math.max(lo, bin)) * range) / 100;
+          } else {
+            g.fillStyle = col;
+            g.fillRect(x, y, dx, 26);
+          }
+        });
+        if (k === "gpu") {
+          g.fillStyle = col;
+          coverage.forEach((f, j) =>
+            g.fillRect(left + j, y + 26 - 26 * f, 1, 26 * f),
+          );
+        }
+      });
+      g.fillStyle = "#182623";
+      g.fillRect(scale(center), 20, 1, 125);
+      $(detail).textContent =
+        fmt(center) +
+        " ms  /  " +
+        (hits.join("  ·  ") || "Outside marked ranges");
+      $(id).onpointerdown = (e) => {
+        $(slider).value =
+          (1000 * (start + ((e.offsetX - left) * span) / width)) / t.ms;
+        timeline(t, id, slider, detail);
+      };
+    }
+    function plot(id, rows, max, unit, inspect) {
+      let { g, w, h } = canvas(id),
+        left = 60,
+        step = (w - left - 8) / rows.length;
+      for (let j = 0; j <= 4; j++) {
+        let y = h - 15 - (j * (h - 32)) / 4;
+        g.fillStyle = "#dde5df";
+        g.fillRect(left, y, w - left, 1);
+        g.fillStyle = "#526760";
+        g.fillText(fmt((max * j) / 4, unit === "%" ? 0 : 1) + unit, 0, y + 4);
+      }
+      rows.forEach((r, i) => {
+        let x = left + step * (i + 0.5),
+          ys = r.map((v) => h - 15 - (v / max) * (h - 32));
+        if (ys.length === 2) {
+          g.fillStyle = "#c4d0c9";
+          g.fillRect(x - 1, ys[0], 2, ys[1] - ys[0]);
+        }
+        ys.forEach((y, j) => {
+          g.beginPath();
+          g.arc(x, y, Math.min(4, step / 3), 0, 2 * Math.PI);
+          g.fillStyle = j ? "#bd5223" : "#016859";
+          g.fill();
+        });
+      });
+      $(id).onpointermove = (e) =>
+        inspect(
+          Math.min(
+            rows.length - 1,
+            Math.max(0, Math.floor((e.offsetX - left) / step)),
+          ),
+        );
+      inspect(rows.length - 1);
+    }
+    function t4() {
+      let k = +$("bytes").value,
+        p = data.pairs
+          .filter((r) => r[0].includes($("group").value))
+          .sort((a, b) => a[k] - b[k]),
+        b = p.map((r) => r[k]),
+        q = p.map((r) => r[k + 2]);
+      nums("ratios", [
+        [
+          "Paired ratio",
+          fmt(med(b.map((v, i) => v / q[i]))) + "×",
+          "BLT / Qwen",
+        ],
+        ["BLT median", fmt(med(b), 3) + " s", "Width eight"],
+        ["Qwen median", fmt(med(q), 3) + " s", "vLLM"],
+        ["Paired prompts", p.length, "Both reached target"],
+      ]);
+      const rows = p.map((r, i) => [
+        r[0],
+        fmt(b[i], 3) + " s",
+        fmt(q[i], 3) + " s",
+        fmt(b[i] / q[i]) + "×",
+      ]);
+      plot(
+        "pairplot",
+        b.map((v, i) => [v, q[i]]),
+        Math.ceil(Math.max(...b)),
+        "s",
+        (i) => ($("inspectPair").textContent = rows[i].join("  /  ")),
+      );
+      table("pairs", ["Prompt", "BLT", "Qwen", "BLT / Qwen"], rows);
+    }
+    let traceKey, traces;
+    function drawCapture() {
+      const t = traces?.[$("capture").value];
+      $("capture").hidden = $("replay").hidden = !t;
+      if (t) timeline(t, "runTimeline", "position", "cursor");
+    }
+    $("capture").onchange = $("position").oninput = drawCapture;
+    async function loadCapture(key) {
+      if (key === traceKey) {
+        drawCapture();
+        return;
+      }
+      traceKey = key;
+      traces = null;
+      drawCapture();
+      if (!key) return;
+      try {
+        let response = await fetch("/trace/" + encodeURIComponent(key));
+        if (!response.ok) throw Error();
+        let result = await response.json();
+        if (key !== traceKey) return;
+        traces = result;
+        $("capture").replaceChildren(
+          ...Object.keys(result).map((k) => new Option(k, k)),
+        );
+        drawCapture();
+      } catch {
+        if (key === traceKey) traceKey = null;
+      }
+    }
+    function live() {
+      const { runs = [], history = [], updated, offline } = lastState;
+      const choose = $("run");
+      let previous = choose.value;
+      if (JSON.stringify(runs.map((r) => r.name)) !== choose.dataset.list) {
+        choose.dataset.list = JSON.stringify(runs.map((r) => r.name));
+        choose.replaceChildren(
+          new Option("Follow latest", ""),
+          ...runs.map((r) => new Option(r.name, r.name)),
+        );
+        choose.value = runs.some((r) => r.name === previous) ? previous : "";
+      }
+      const s = runs.find((r) => r.name === choose.value) || runs[0] || {};
+      $("phase").textContent =
+        s.phase || (!updated ? "Offline archive" : "Waiting for a run");
+      $("identity").textContent = s.name
+        ? s.name +
+          " · Last file update " +
+          new Date(s.updated * 1000).toLocaleString()
+        : "";
+      $("liveSource").textContent =
+        (updated
+          ? "Checked " + new Date(updated * 1000).toLocaleTimeString()
+          : "Start serve.py for live monitoring") +
+        (offline ? " · Source disconnected" : "");
+      const counts = s.counts || {},
+        n = Object.values(counts).reduce((a, b) => a + b, 0);
+      const totals = Object.entries(s.totals || {});
+      nums("liveNumbers", [
+        ["Records", n, "Rows and native samples"],
+        ["Timed", totals.reduce((n, [k, v]) => n + v[0], 0), "Excludes rep 0"],
+        ["Smoke", counts.smoke ?? "—", "Checks"],
+        ["Profile", counts.profile ?? "—", "Rows"],
+      ]);
+      $("last").textContent = s.arm
+        ? [
+            s.arm,
+            s.rep === 0 ? "Warmup" : s.rep ? "Rep " + s.rep : "Recorded",
+            fmt(s.elapsed, 3) + " s",
+          ].join(" · ")
+        : "No timing rows yet.";
+      const metrics = Object.entries(s.metrics || {}).map(([k, v]) => [k, v]);
+      $("summary").hidden = !metrics.length;
+      table("metrics", ["Metric", "Value"], metrics);
+      $("activity").hidden = !s.recent?.length;
+      if (s.recent?.length) {
+        plot(
+          "livePlot",
+          s.recent.map((r) => [r[1]]),
+          Math.max(1, Math.ceil(Math.max(...s.recent.map((r) => r[1])))),
+          "s",
+          (i) =>
+            ($("current").textContent =
+              s.recent[i][0] + " · " + fmt(s.recent[i][1], 3) + " s"),
+        );
+        table(
+          "groups",
+          ["Series", "Timed requests", "Mean elapsed"],
+          totals.map(([k, [n, sum]]) => [k, n, fmt(sum / n, 3) + " s"]),
+        );
+      }
+      const stages = Object.entries(s.stages || {});
+      $("ranges").hidden = !stages.length && !s.traceId;
+      table(
+        "stages",
+        ["Range", "Wall (ms)", "GPU (ms)", "Launches"],
+        stages.map(([k, v]) => [
+          k,
+          fmt(v.wall_ns / 1e6),
+          v.gpu_active_ns == null ? "—" : fmt(v.gpu_active_ns / 1e6),
+          v.launch_api_calls ?? "—",
+        ]),
+      );
+      loadCapture(s.traceId);
+      $("gpuPanel").hidden = !history.length;
+      if (history.length)
+        plot(
+          "gpuPlot",
+          history.map((r) => [r[1]]),
+          100,
+          "%",
+          (i) => {
+            let [t, g, m, total] = history[i];
+            $("gpuStat").textContent =
+              new Date(t * 1000).toLocaleTimeString() +
+              " · " +
+              g +
+              "% · " +
+              m +
+              " / " +
+              total +
+              " MiB";
+          },
+        );
+    }
+    $("run").onchange = live;
+    async function poll() {
+      try {
+        let response = await fetch("/status", { cache: "no-store" });
+        if (!response.ok) throw Error();
+        lastState = await response.json();
+      } catch {
+        lastState = { ...lastState, offline: true };
+      }
+      const n = lastState.runs?.length || 0;
+      $("connection").textContent = lastState.offline
+        ? "Disconnected"
+        : n
+          ? n + " run" + (n === 1 ? "" : "s")
+          : "No run connected";
+      $("connection").classList.toggle("online", !!n && !lastState.offline);
+      if (tab === "l") live();
+      setTimeout(poll, 2500);
+    }
+    function show(which) {
+      tab = which;
+      for (let b of document.querySelectorAll("[data-tab]")) {
+        b.setAttribute("aria-pressed", b.dataset.tab === tab);
+        $(b.dataset.tab).hidden = b.dataset.tab !== tab;
+      }
+      if (tab === "a") a100();
+      else if (tab === "t") t4();
+      else live();
+    }
+    keys.forEach((k) => $("arm").add(new Option(labels[k], k)));
+    document.addEventListener("click", (e) => {
+      let b = e.target.closest("button");
+      if (!b) return;
+      let v = b.dataset;
+      if (v.tab) show(v.tab);
+      if (v.band) {
+        band = v.band;
+        filters();
+      }
+      if (v.arm) {
+        arm = v.arm;
+        a100();
+      }
+    });
+    $("arm").onchange = (e) => {
+      arm = e.target.value;
+      a100();
+    };
+    $("prompt").onchange = a100;
+    $("zoom").onchange = () => timeline();
+    $("seek").oninput = () => timeline();
+    $("bytes").onchange = $("group").onchange = t4;
+    window.onresize = () => show(tab);
+    filters();
+    show("a");
+    if (location.protocol === "http:") poll();
+    else lastState = { phase: "Offline archive" };
+  </script>
+</html>

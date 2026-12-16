@@ -12,6 +12,13 @@ The component implementation is not a complete BLT inference engine. The native
 baseline package uses the official full model through a separately pinned source
 checkout and local authorized checkpoints.
 
+## Experiment dashboard
+
+Run `python3 blt-baseline/observatory/serve.py` and open
+[BLT Lab](http://127.0.0.1:8777). The **Runs** tab follows new results under
+`blt-baseline/runs/`, `runs/` and `result/`. Use a separate directory for each
+experiment. See the [run contract and Nsight setup](blt-baseline/observatory/README.md).
+
 ## BLT measurements and reproduction
 
 The [Phase A handoff](blt-baseline/docs/PHASE_A.md) records the held-out BLT and Qwen/vLLM measurements, the draft decoder profile, offline verification commands and the next native cache trial.

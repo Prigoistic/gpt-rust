@@ -15,3 +15,7 @@ bench-data/
 
 # Official upstream source is prepared locally, never vendored into this repo
 vendor/blt/
+
+# Local experiment telemetry and profiler captures
+/runs/
+/result/
